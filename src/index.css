@@ -84,48 +84,50 @@
 }
 
 .dark {
-  /* Luxury dark mode - Deep black base with gold accents */
-  --background: oklch(0.08 0.01 60);
-  --foreground: oklch(0.95 0.02 80);
-  --card: oklch(0.12 0.01 60);
+  /* Luxurious dark mode - Deep obsidian base with champagne gold accents */
+  --background: oklch(0.06 0.01 60); /* Deep obsidian black */
+  --foreground: oklch(0.96 0.02 85); /* Warm ivory white */
+  --card: oklch(0.09 0.015 65); /* Rich charcoal */
   --card-foreground: oklch(0.95 0.02 80);
-  --popover: oklch(0.12 0.01 60);
+  --popover: oklch(0.08 0.015 60);
   --popover-foreground: oklch(0.95 0.02 80);
-  /* Gold accent for dark mode */
-  --primary: oklch(0.75 0.18 75);
-  --primary-foreground: oklch(0.08 0.01 60);
-  /* Dark champagne */
-  --secondary: oklch(0.18 0.02 70);
+  /* Premium champagne gold for dark mode */
+  --primary: oklch(0.78 0.20 80); /* Rich champagne gold */
+  --primary-foreground: oklch(0.06 0.01 60);
+  /* Deep bronze secondary */
+  --secondary: oklch(0.15 0.025 75); /* Dark bronze */
   --secondary-foreground: oklch(0.95 0.02 80);
-  --muted: oklch(0.15 0.01 65);
-  --muted-foreground: oklch(0.65 0.02 75);
-  --accent: oklch(0.22 0.03 75);
+  --muted: oklch(0.12 0.015 70); /* Sophisticated gray */
+  --muted-foreground: oklch(0.68 0.025 78); /* Warm gray */
+  --accent: oklch(0.18 0.03 78); /* Deeper accent */
   --accent-foreground: oklch(0.95 0.02 80);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.25 0.02 70);
-  --input: oklch(0.18 0.02 70);
-  --ring: oklch(0.75 0.18 75);
-  --chart-1: oklch(0.75 0.18 75);
-  --chart-2: oklch(0.65 0.15 80);
-  --chart-3: oklch(0.55 0.12 85);
-  --chart-4: oklch(0.85 0.20 70);
-  --chart-5: oklch(0.45 0.08 75);
-  --sidebar: oklch(0.12 0.01 60);
+  --destructive: oklch(0.72 0.22 25); /* Warm red */
+  --border: oklch(0.22 0.025 72); /* Subtle bronze border */
+  --input: oklch(0.15 0.02 70); /* Input background */
+  --ring: oklch(0.78 0.20 80); /* Gold focus ring */
+  --chart-1: oklch(0.78 0.20 80);
+  --chart-2: oklch(0.68 0.18 85);
+  --chart-3: oklch(0.58 0.15 90);
+  --chart-4: oklch(0.88 0.22 75);
+  --chart-5: oklch(0.48 0.12 80);
+  --sidebar: oklch(0.08 0.015 60);
   --sidebar-foreground: oklch(0.95 0.02 80);
-  --sidebar-primary: oklch(0.75 0.18 75);
-  --sidebar-primary-foreground: oklch(0.08 0.01 60);
-  --sidebar-accent: oklch(0.18 0.02 70);
+  --sidebar-primary: oklch(0.78 0.20 80);
+  --sidebar-primary-foreground: oklch(0.06 0.01 60);
+  --sidebar-accent: oklch(0.15 0.025 75);
   --sidebar-accent-foreground: oklch(0.95 0.02 80);
-  --sidebar-border: oklch(0.25 0.02 70);
-  --sidebar-ring: oklch(0.75 0.18 75);
+  --sidebar-border: oklch(0.22 0.025 72);
+  --sidebar-ring: oklch(0.78 0.20 80);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
   body {
     @apply bg-background text-foreground font-sans;
+    transition: background-color 0.5s ease, color 0.5s ease;
   }
   
   /* Smooth scrolling */
@@ -133,7 +135,7 @@
     scroll-behavior: smooth;
   }
   
-  /* Custom scrollbar */
+  /* Custom scrollbar - Theme aware */
   ::-webkit-scrollbar {
     width: 8px;
   }
@@ -145,6 +147,7 @@
   ::-webkit-scrollbar-thumb {
     background: var(--primary);
     border-radius: 4px;
+    transition: background-color 0.3s ease;
   }
   
   ::-webkit-scrollbar-thumb:hover {
@@ -165,11 +168,17 @@
     background-clip: text;
   }
   
-  /* Glass morphism effect */
+  /* Glass morphism effect - Theme aware */
   .glass {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
   
   /* Luxury shadow effects */
@@ -188,9 +197,9 @@
       0 25px 50px -12px rgb(0 0 0 / 0.25);
   }
   
-  /* Hover effects */
+  /* Hover effects - Enhanced for dark mode */
   .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
   
   .hover-lift:hover {
@@ -201,11 +210,12 @@
       0 25px 50px -12px rgb(0 0 0 / 0.25);
   }
   
-  /* Animated background */
+  /* Animated background - Theme aware */
   .animated-bg {
     background: linear-gradient(-45deg, var(--background), var(--muted), var(--accent), var(--secondary));
     background-size: 400% 400%;
     animation: gradient-shift 15s ease infinite;
+    transition: background 0.5s ease;
   }
   
   @keyframes gradient-shift {
@@ -224,105 +234,41 @@
     50% { transform: translateY(-20px); }
   }
   
-  /* Pulse glow effect */
+  /* Pulse glow effect - Enhanced for dark mode */
   .pulse-glow {
     animation: pulse-glow 2s infinite;
   }
   
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px var(--primary); }
-    50% { box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); }
+    0%, 100% { 
+      box-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px var(--primary); 
+    }
+    50% { 
+      box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); 
+    }
+  }
+  
+  .dark .pulse-glow {
+    animation: pulse-glow-dark 2s infinite;
+  }
+  
+  @keyframes pulse-glow-dark {
+    0%, 100% { 
+      box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); 
+    }
+    50% { 
+      box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 60px var(--primary); 
+    }
+  }
+  
+  /* Theme toggle specific animations */
+  .theme-transition {
+    transition: all 0.3s ease;
+  }
+  
+  .theme-glow {
+    box-shadow: 0 0 15px var(--primary);
   }
 }
 
-@layer components {
-  /* Luxury gradient backgrounds */
-  .luxury-gradient {
-    background: linear-gradient(135deg, var(--primary) 0%, oklch(from var(--primary) calc(l + 0.1) c calc(h + 10)) 100%);
-  }
-  
-  .luxury-text-gradient {
-    background: linear-gradient(135deg, var(--primary) 0%, oklch(from var(--primary) calc(l + 0.15) c calc(h + 20)) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  /* Glass morphism effect */
-  .glass {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  
-  /* Luxury shadow effects */
-  .luxury-shadow {
-    box-shadow: 
-      0 4px 6px -1px rgb(0 0 0 / 0.1), 
-      0 2px 4px -2px rgb(0 0 0 / 0.1),
-      0 20px 25px -5px rgb(0 0 0 / 0.1),
-      0 8px 10px -6px rgb(0 0 0 / 0.1);
-  }
-  
-  .luxury-shadow-lg {
-    box-shadow: 
-      0 10px 15px -3px rgb(0 0 0 / 0.1), 
-      0 4px 6px -4px rgb(0 0 0 / 0.1),
-      0 25px 50px -12px rgb(0 0 0 / 0.25);
-  }
-  
-  /* Hover effects */
-  .hover-lift {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 
-      0 20px 25px -5px rgb(0 0 0 / 0.1),
-      0 8px 10px -6px rgb(0 0 0 / 0.1),
-      0 25px 50px -12px rgb(0 0 0 / 0.25);
-  }
-  
-  /* Animated background */
-  .animated-bg {
-    background: linear-gradient(-45deg, var(--background), var(--muted), var(--accent), var(--secondary));
-    background-size: 400% 400%;
-    animation: gradient-shift 15s ease infinite;
-  }
-  
-  @keyframes gradient-shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  
-  /* Floating animation */
-  .float {
-    animation: float 6s ease-in-out infinite;
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-  }
-  
-  /* Pulse glow effect */
-  .pulse-glow {
-    animation: pulse-glow 2s infinite;
-  }
-  
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px var(--primary); }
-    50% { box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary); }
-  }
-}
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
